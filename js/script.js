@@ -36,3 +36,35 @@ if (contactForm) {
     contactForm.reset();
   });
 }
+
+// ==============================
+// MOBILE NAVIGATION
+// ==============================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", function () {
+    const isOpen = navMenu.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
+    );
+  });
+
+  // Close menu after clicking a navigation link
+  navMenu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navMenu.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute(
+        "aria-label",
+        "Buka menu navigasi"
+      );
+    });
+  });
+}
