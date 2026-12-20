@@ -26,10 +26,9 @@ if (contactForm) {
       `My email: ${email}%0A%0A` +
       `Message: ${message}`;
 
-    const whatsappURL =
-      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-        whatsappMessage.replace(/%0A/g, "\n")
-      )}`;
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+      whatsappMessage.replace(/%0A/g, "\n"),
+    )}`;
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
@@ -52,7 +51,7 @@ if (menuToggle && navMenu) {
 
     menuToggle.setAttribute(
       "aria-label",
-      isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
+      isOpen ? "Tutup menu navigasi" : "Buka menu navigasi",
     );
   });
 
@@ -61,10 +60,7 @@ if (menuToggle && navMenu) {
     link.addEventListener("click", function () {
       navMenu.classList.remove("active");
       menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute(
-        "aria-label",
-        "Buka menu navigasi"
-      );
+      menuToggle.setAttribute("aria-label", "Buka menu navigasi");
     });
   });
 }
