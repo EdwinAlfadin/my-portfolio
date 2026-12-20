@@ -432,3 +432,15 @@
     text-align: center;
   }
 }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+.project-card {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
